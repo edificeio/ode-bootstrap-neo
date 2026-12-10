@@ -758,7 +758,7 @@
 <table class="highlight tab-size js-file-line-container" data-tab-size="8">
       <tr>
         <td id="L1" class="blob-num js-line-number" data-line-number="1"></td>
-        <td id="LC1" class="blob-code blob-code-inner js-file-line">Copyright. Tous droits réservés. WebServices pour l’Education.</td>
+        <td id="LC1" class="blob-code blob-code-inner js-file-line">Copyright. Tous droits réservés. Edifice.</td>
       </tr>
 </table>
 

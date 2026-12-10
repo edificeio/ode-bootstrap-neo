@@ -5,9 +5,9 @@
 * Développeur(s) : Edifice
 * Description : personnalisation d'ode-bootstrap pour les thèmes NEO et Open ENT NG.
 
-# ODE Bootsrap NEO
+# Edifice Bootstrap NEO
 
-ODE Bootstrap NEO is a theme based on ODE bootstrap framework.
+Edifice Bootstrap NEO is a theme based on Edifice bootstrap framework.
 This theme is customisable through variables, so it is possible to create a new theme based on this one.
 
 ## Install
