@@ -150,6 +150,34 @@ publishNPM () {
   fi
 }
 
+publishNexusNpm () {
+  LOCAL_BRANCH=`echo $GIT_BRANCH | sed -e "s|origin/||g"`
+
+  if [ "$OVERRIDE_NAME" != "default" ];
+  then
+    # Same override name as on npmjs, then nexus-rename.js maps it to @edifice.io
+    mv package.json package.json.orig
+    sed "0,/ode-bootstrap-neo/{s|ode-bootstrap-neo|$FINAL_MODNAME|}" package.json.orig > package.json
+  fi
+
+  docker-compose run --rm -u "$USER_UID:$GROUP_GID" node sh -c "node nexus-rename.js"
+  local status=$?
+  if [ $status = 0 ];
+  then
+    docker-compose run --rm -u "$USER_UID:$GROUP_GID" -e NPM_TOKEN node sh -c "npm publish --ignore-scripts --tag $LOCAL_BRANCH"
+    status=$?
+    # Always give the workspace its npmjs package.json back
+    docker-compose run --rm -u "$USER_UID:$GROUP_GID" node sh -c "node nexus-rename.js --restore"
+  fi
+
+  if [ "$OVERRIDE_NAME" != "default" ];
+  then
+    mv package.json.orig package.json
+  fi
+
+  return $status
+}
+
 archive() {
   echo "[archive][$OVERRIDE_NAME] Archiving dist folder..."
   tar cfzh ${FINAL_MODNAME}.tar.gz dist/*
@@ -203,6 +231,9 @@ do
       ;;
     publishNPM)
       publishNPM
+      ;;
+    publishNexusNpm)
+      publishNexusNpm
       ;;
     publishNexus)
       publishNexus
