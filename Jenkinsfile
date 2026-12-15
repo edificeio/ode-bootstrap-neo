@@ -68,7 +68,7 @@ pipeline {
           always {
             // The Nexus .npmrc reads ${NPM_TOKEN}: left in the workspace, it breaks the next
             // build's pnpm install
-            sh 'rm -f .npmrc nexus-rename.js package.json.npmjs'
+            sh 'rm -f .npmrc nexus-rename.js package.json.npmjs package.json.orig'
           }
         }
       }
