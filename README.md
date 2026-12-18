@@ -14,7 +14,7 @@ This theme is customisable through variables, so it is possible to create a new 
 
 Install it by cloning the repository:
 ```
-git clone https://github.com/opendigitaleducation/ode-bootstrap-neo.git
+git clone https://github.com/edificeio/ode-bootstrap-neo.git
 ./build.sh clean initDev
 ```
 
@@ -22,17 +22,13 @@ git clone https://github.com/opendigitaleducation/ode-bootstrap-neo.git
 
 ## Dev
 
-Working with `recette`, you can watch the SCSS files to copy them directly in the right folder.
+Working with `recette`, you can watch the SCSS files to compile them directly into `../recette/assets/themes/ode-bootstrap-neo/skins/default/theme.css` (`pnpm run watch` in Docker):
 
 ```
-yarn watch
+./build.sh watch
 ```
 
-Working on `ode-react-ui` library, you can watch the SCSS files to copy them inside Storybook folder.
-
-```
-yarn watch:react
-```
+`./build.sh watchReact` (`pnpm run watch:react`) compiles them into `../ode-react-ui/public/themes/ode-bootstrap-neo.css`, for the former `ode-react-ui` library (replaced by `edifice-frontend-framework`): this target is legacy.
 
 ## Components
 
