@@ -72,13 +72,15 @@ doInit () {
 
   if [ "$1" == "Dev" ]
   then
-    sed -i "s/%odeBtVersion%/link:..\/ode-bootstrap\//" package.json
+    sed -i "s/npm:@edifice.io\/ode-bootstrap@%odeBtVersion%/link:..\/ode-bootstrap\//" package.json
   else
     sed -i "s/%odeBtVersion%/${BRANCH_NAME}/" package.json
   fi
 
   echo "[init$1][$OVERRIDE_NAME] Install pnpm dependencies..."
-  docker-compose run --rm -u "$USER_UID:$GROUP_GID" node sh -c "pnpm install"
+  # Internal dependencies (npm aliases to @edifice.io/*) are read on Nexus, anonymously.
+  # Passed on the command line: .npmrc is untracked and removed by Jenkins before init
+  docker-compose run --rm -u "$USER_UID:$GROUP_GID" node sh -c "pnpm install --config.@edifice.io:registry=https://maven.opendigitaleducation.com/repository/npm-edifice/"
 }
 
 init() {

@@ -30,7 +30,7 @@
   "author": "Edifice",
   "license": "AGPL-3.0",
   "dependencies": {
-    "ode-bootstrap": "%odeBtVersion%"
+    "ode-bootstrap": "npm:@edifice.io/ode-bootstrap@%odeBtVersion%"
   },
   "devDependencies": {
     "@fortawesome/fontawesome-free": "6.2.0",
